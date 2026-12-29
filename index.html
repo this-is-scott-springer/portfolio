@@ -38,7 +38,7 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 .lead{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin-top:14px;max-width:40ch}
 .hero{padding-block:clamp(20px,4vw,48px) 0}
-.proof{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,40px)}
+.proof{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,3vw,40px)}
 .proof li{padding:12px 0 16px;border-top:2px solid var(--ink);font-size:16px;line-height:1.35}
 .proof b{display:block;margin-bottom:3px;font-size:clamp(22px,2.4vw,30px);font-stretch:118%;font-weight:750;line-height:1.15}
 .scene{display:block;width:100%;height:clamp(300px,44vw,600px);margin-top:-1px}
@@ -93,7 +93,7 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 .links{display:flex;flex-wrap:wrap;gap:0 14px}
 .more{margin:22px 0 0}.more+.more{margin-top:8px}
 .skills p{margin:14px 0 0;font-size:16px}
-@media(max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.proof{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.job,.brief{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -107,7 +107,6 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
       <p class="lead">I'm a Salesforce administrator who builds.</p>
       <ul class="proof">
         <li><b>350 to 900+</b>users as I scaled the org</li>
-        <li><b>$2M+</b>in travel coordinated by an app I built</li>
         <li><b>About 400</b>users moved to new licenses in one cutover</li>
         <li><b>3</b>active Salesforce certifications</li>
       </ul>
@@ -273,7 +272,7 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
       <li>Scaled the org from 350 to more than 900 users across Health, Sales, Service and Experience Cloud.</li>
       <li>Lead hands-on development, with custom Lightning Web Component, Apex, Flow and Visualforce solutions that helped drive 90% platform adoption.</li>
       <li>Designed a Flow email framework that runs from a Custom Metadata Type registry.</li>
-      <li>Built the public job maps that double as application forms, plus the internal email alerts behind them.</li>
+      <li>Built two public maps served from Salesforce: the <a href="https://www.gentlecure.com/ig-srt-locations/">GentleCure practice finder</a>, where patients search by postal code, and the <a href="https://www.skincureoncology.com/rtt-recruitment/#job-listings">radiation therapist job map</a>, which doubles as the application form, with internal email alerts behind it.</li>
       <li>Helped move physics reporting out of Outlook inboxes and into Salesforce cases and a dashboard, and wrote the rollout guide for clinic staff.</li>
       <li>Set up the organization's first Git version control, in Azure DevOps, across Salesforce and Databricks.</li>
       <li>Design and maintain integrations that connect Salesforce with an in-house application's API, Databricks, Tableau and SFTP data feeds.</li>
