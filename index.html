@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Scott Springer portfolio</title>
+<title>Scott Springer | Salesforce admin and developer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Scott Springer is a Salesforce administrator who builds with Flow, Apex, Lightning Web Components and AI.">
+<meta name="description" content="Scott Springer is a Salesforce admin and developer who builds with Flow, Apex, Lightning Web Components and AI.">
+<link rel="canonical" href="https://this-is-scott-springer.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scott Springer">
+<meta property="og:title" content="Scott Springer | Salesforce admin and developer">
+<meta property="og:description" content="I take a request from the first conversation to a working solution, using Flow, Apex, Lightning Web Components and AI.">
+<meta property="og:url" content="https://this-is-scott-springer.github.io/portfolio/">
+<meta property="og:image" content="https://this-is-scott-springer.github.io/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scott Springer, Salesforce admin and developer, above an illustration of an angler casting from a bass boat at sunrise">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd98f'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23c63f27'/%3E%3Cpath d='M0 18h32v7a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%230b3a44'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -27,6 +38,9 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 .lead{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin-top:14px;max-width:40ch}
 .hero{padding-block:clamp(20px,4vw,48px) 0}
+.proof{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,3vw,40px)}
+.proof li{padding:12px 0 16px;border-top:2px solid var(--ink);font-size:16px;line-height:1.35}
+.proof b{display:block;margin-bottom:3px;font-size:clamp(22px,2.4vw,30px);font-stretch:118%;font-weight:750;line-height:1.15}
 .scene{display:block;width:100%;height:clamp(300px,44vw,600px);margin-top:-1px}
 .intro{background:var(--deep);color:#fff;padding-block:clamp(36px,5vw,68px)}
 .intro .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 56px}
@@ -34,6 +48,7 @@ nav a:hover{text-decoration:underline}
 section{padding-block:clamp(48px,7vw,92px)}
 .project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 56px;align-items:start;padding-block:clamp(36px,5vw,64px);border-top:2px solid var(--ink)}
 .project:first-of-type{margin-top:36px}
+.brief{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 56px}
 .state{font-weight:600;color:var(--coral);margin:8px 0 16px}
 .project dl{margin:0}
 dt{font-weight:700}
@@ -44,12 +59,22 @@ dd{margin:0 0 14px;max-width:56ch}
 .agent b{display:block;color:var(--sun)}
 .agent div{padding-block:12px;border-top:1px solid #ffffff40}
 .panel blockquote{margin:18px 0 0;padding:16px 18px;background:#ffffff14;border-radius:8px}
-.fit{background:var(--sun)}
 .shop{background:#5b2a6e;color:#fff}
 .panel ol{list-style:none;margin:0;padding:0;display:grid;gap:34px}
 .panel li{position:relative;padding:14px 18px;border-radius:10px;background:#fff;color:var(--ink)}
 .panel li+li::before{content:"";position:absolute;left:28px;top:-26px;border:9px solid transparent;border-top:14px solid currentColor}
-.fit li+li::before{border-top-color:var(--coral)}.shop li+li::before{border-top-color:#e9c8f5}
+.shop li+li::before{border-top-color:#e9c8f5}
+.move{background:var(--coral);color:#fff}.move li+li::before{border-top-color:var(--sun)}
+.cover{background:#1d6a70;color:#fff}
+.week{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:7px 5px;align-items:center;font-size:13px;line-height:1.2}
+.week i{font-style:normal;font-weight:600;text-align:center;opacity:.85}
+.week b{padding-right:5px;font-weight:600;white-space:nowrap}
+.week span{padding:9px 6px;border-radius:7px;background:#fff;color:var(--ink);font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week .go{background:var(--sun)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 22px;margin-top:20px}
+.notes div{padding-block:12px;border-top:1px solid #ffffff59}
+.notes b{display:block;color:var(--sun)}
+.fine{margin:14px 0 0;font-size:14px;opacity:.9}
 .panel li b{display:block}
 .cap{font-weight:700;font-size:18px;margin-bottom:18px}
 .work{background:var(--pale)}
@@ -63,7 +88,13 @@ dd{margin:0 0 14px;max-width:56ch}
 footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 .btn{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:8px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
 .btn:hover{background:#fff}
-@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px var(--sun)}
+.alt:hover{color:var(--ink);box-shadow:none}
+.links{display:flex;flex-wrap:wrap;gap:0 14px}
+.more{margin:22px 0 0}.more+.more{margin-top:8px}
+.skills p{margin:14px 0 0;font-size:16px}
+@media(max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.job,.brief{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -74,6 +105,12 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
     <div class="hero">
       <h1>Scott Springer</h1>
       <p class="lead">I'm a Salesforce administrator who builds.</p>
+      <ul class="proof">
+        <li><b>350 to 900+</b>users as I scaled the org</li>
+        <li><b>$2M+</b>in travel coordinated by an app I built</li>
+        <li><b>About 400</b>users moved to new licenses in one cutover</li>
+        <li><b>3</b>active Salesforce certifications</li>
+      </ul>
     </div>
   </div>
   <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of an angler casting from a bass boat at sunrise, with a bass under the water">
@@ -113,9 +150,9 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 <div class="intro"><div class="wrap">
   <p>I take a request from the first conversation to a working solution, using Flow, Apex and Lightning Web Components.</p>
   <div>
-    <p>For almost four years I've done that on a Health Cloud org at a healthcare company. One result is a staff coverage app used across several hundred locations.</p>
+    <p>For almost four years I've done that on a Health Cloud org at a healthcare company, as it grew from 350 users to more than 900. One result is a staff coverage app used across several hundred locations.</p>
     <p>I build with AI every day. I design the solution, AI helps write the code, and I review and test it before anyone uses it.</p>
-    <p>Before Salesforce, I managed teams of 15 to 20 at one of Amazon's largest outbound sort centers. It taught me to build for people who are busy.</p>
+    <p>I started at Amazon as a warehouse associate. Within two years I was managing teams of 15 to 20 at one of its largest outbound sort centers, which taught me to build for people who are busy. Then I left without another job lined up to study Salesforce full time, got certified and landed my first admin role.</p>
   </div>
 </div></div>
 
@@ -124,12 +161,62 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 
   <article class="project">
     <div>
+      <h3>Staff coverage app</h3>
+      <p class="state">In production at SkinCure Oncology</p>
+      <dl>
+        <dt>The problem</dt><dd>Several hundred clinic locations each need a licensed radiation therapist, and covering them means coordinating who travels where. The company looked for years for a coverage tool that worked with Salesforce and never found one.</dd>
+        <dt>What I built</dt><dd>A custom app inside Salesforce, with calendar and Gantt views for planning coverage, action item tracking and built-in messaging.</dd>
+        <dt>How it's built</dt><dd>Several Lightning Web Components working together, on a data model I designed across multiple objects. I built and tested it in a sandbox before it went to production.</dd>
+        <dt>The result</dt><dd>I built it in two weeks. It now coordinates more than $2 million in travel.</dd>
+        <dt>Where AI helped</dt><dd>I wrote the architecture and Claude Code wrote the code from it. I reviewed and tested each piece, then deployed it myself.</dd>
+      </dl>
+    </div>
+    <div class="panel cover">
+      <p class="cap">A week of coverage, sketched</p>
+      <div class="week" role="img" aria-label="Sketch of the scheduling view. Three therapists are listed down the side and the five weekdays run across the top. Bars show which clinic each therapist covers on which days, and two bars are highlighted where a therapist moves to another clinic or travels.">
+        <i></i><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i>
+        <b>Therapist A</b><span style="grid-column:2/5">Clinic 12</span><span class="go" style="grid-column:5/7">Clinic 31</span>
+        <b>Therapist B</b><span style="grid-column:2/4">Clinic 07</span><span style="grid-column:4/7">Clinic 12</span>
+        <b>Therapist C</b><span class="go" style="grid-column:2/4">Travel</span><span style="grid-column:4/7">Clinic 44</span>
+      </div>
+      <div class="notes">
+        <div><b>Action items</b>Confirm Thursday cover at Clinic 31. Arrange travel for Therapist C.</div>
+        <div><b>Messages</b>"Clinic 31 is covered Thursday and Friday."</div>
+      </div>
+      <p class="fine">A sketch with made-up data. The real screens stay inside the company.</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>A 400-user license migration</h3>
+      <p class="state">Completed at SkinCure Oncology, September 2026</p>
+      <dl>
+        <dt>The problem</dt><dd>About 400 clinic users had to move from Experience Cloud community licenses to Salesforce Platform licenses. Each person needed a new user record with the same access to cases, groups and shared records as before.</dd>
+        <dt>What I proved first</dt><dd>In a sandbox, I found that a permission set tied to a permission set license silently dropped its custom object access. So I split the access in two: one permission set for cases, tied to the license, and a separate one for the custom object.</dd>
+        <dt>What I did</dt><dd>I rebuilt every user's permissions, group membership, sharing and case access in bulk with Data Loader, with a test load before the full user load. An audit followed, where I logged in as users and checked the counts.</dd>
+        <dt>Where AI helped</dt><dd>Claude helped me research the license rules, plan the sandbox tests and break the cutover into steps I could check. I ran every load and audit myself.</dd>
+      </dl>
+    </div>
+    <div class="panel move">
+      <p class="cap">The cutover, in order</p>
+      <ol>
+        <li><b>Export</b>Every user, with their contact and group memberships.</li>
+        <li><b>Load the new users</b>A small test batch first, then everyone.</li>
+        <li><b>Rebuild access</b>Groups, sharing and case access, one load at a time.</li>
+        <li><b>Audit</b>Log in as users, check the counts and confirm sharing has finished recalculating.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
       <h3>Meeting prep agent</h3>
       <p class="state">Agentforce prototype, in progress</p>
       <dl>
         <dt>The problem</dt><dd>Sales reps walk into meetings without time to read every opportunity, case and call note on the account.</dd>
         <dt>What I did</dt><dd>I wrote the agent's instructions in a Salesforce trial org. It finds the account, even from a short or misspelled name, then reads the related records and writes a brief of under 150 words.</dd>
-        <dt>How I'm testing it</dt><dd>I planned demo accounts with traps, like an out-of-date next step and a new prospect with almost no history. A good brief should notice both.</dd>
+        <dt>How I'm testing it</dt><dd>A seed script builds three made-up accounts with traps planted in them: an out-of-date next step, a competitor the customer already ruled out and a new prospect with almost no history. A good brief has to handle all three.</dd>
         <dt>Where AI helped</dt><dd>Claude helped me write the test data plan and the description that tells Agentforce when to use this agent.</dd>
       </dl>
     </div>
@@ -140,28 +227,6 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
       <div><b>Risks</b>Competitors, budget, overdue close dates and escalated cases.</div>
       <div><b>Ask in the meeting</b>Three questions.</div>
       <blockquote>"If a section has no data, write 'Nothing in Salesforce'. Never invent details."<br>From the agent's instructions</blockquote>
-    </div>
-  </article>
-
-  <article class="project">
-    <div>
-      <h3>Fitness app</h3>
-      <p class="state">Personal app, in use</p>
-      <dl>
-        <dt>The problem</dt><dd>I wanted a workout log I could change myself, and a way to ask any AI about my training without retyping it.</dd>
-        <dt>What I did</dt><dd>I designed a web app that installs on a phone and logs routines, sets and weight. Export for AI turns that history into a short summary.</dd>
-        <dt>How it's built</dt><dd>React, TypeScript and Vite, hosted on Netlify. Workouts are stored on the phone with IndexedDB, so there's no server and no account.</dd>
-        <dt>Where AI helped</dt><dd>Claude Code wrote the code. I chose the features, approved the plans and use the app myself.</dd>
-      </dl>
-    </div>
-    <div class="panel fit">
-      <p class="cap">How Export for AI works</p>
-      <ol>
-        <li><b>On the phone</b>Workouts are saved in the browser's own database.</li>
-        <li><b>Pick a range</b>The app sums up the program, recent workouts, progress and weekly volume.</li>
-        <li><b>Check it first</b>A preview shows exactly what will be shared.</li>
-        <li><b>Ask any AI</b>Copy or download it as Markdown or JSON.</li>
-      </ol>
     </div>
   </article>
 
@@ -187,6 +252,17 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
       </ol>
     </div>
   </article>
+
+  <article class="project brief">
+    <div>
+      <h3>Fitness app</h3>
+      <p class="state">Personal app, in use</p>
+    </div>
+    <div>
+      <p>A workout log I can change myself. It's a web app that installs on a phone and stores workouts on the device with IndexedDB, so there's no server and no account. Export for AI turns my training history into a short summary I can hand to any AI.</p>
+      <p>Built with React, TypeScript and Vite, hosted on Netlify. Claude Code wrote the code. I chose the features, approved the plans and use the app myself.</p>
+    </div>
+  </article>
 </div></section>
 
 <section id="experience" class="work"><div class="wrap">
@@ -194,15 +270,22 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
   <article class="job">
     <div><h3>SkinCure Oncology</h3><p>Salesforce Administrator II, February 2026 to present</p><p>Salesforce Administrator, February 2023 to January 2026</p></div>
     <ul>
-      <li>Lead hands-on work on Salesforce automation, with custom Flow, Apex and Visualforce solutions that helped drive 90% platform adoption.</li>
+      <li>Scaled the org from 350 to more than 900 users across Health, Sales, Service and Experience Cloud.</li>
+      <li>Lead hands-on development, with custom Lightning Web Component, Apex, Flow and Visualforce solutions that helped drive 90% platform adoption.</li>
+      <li>Designed a Flow email framework that runs from a Custom Metadata Type registry.</li>
+      <li>Built the public job maps that double as application forms, plus the internal email alerts behind them.</li>
+      <li>Helped move physics reporting out of Outlook inboxes and into Salesforce cases and a dashboard, and wrote the rollout guide for clinic staff.</li>
       <li>Set up the organization's first Git version control, in Azure DevOps, across Salesforce and Databricks.</li>
-      <li>Design and maintain secure integrations using middleware and SFTP.</li>
+      <li>Design and maintain integrations that connect Salesforce with an in-house application's API, Databricks, Tableau and SFTP data feeds.</li>
+      <li>Evaluated vendors for document generation, e-signature and AI telephony, and made the recommendations.</li>
       <li>Administer Tableau and Databricks, and build dashboards for senior directors and regional leaders.</li>
+      <li>Early adopter of Marketing Cloud Advanced and Data 360, building audience segmentation.</li>
     </ul>
   </article>
   <article class="job">
     <div><h3>Amazon</h3><p>Logistics Outbound Manager, December 2020 to February 2023</p><p>T3 Process Assistant, October 2019 to December 2020</p></div>
     <ul>
+      <li>Promoted from associate to process assistant to manager in under two years.</li>
       <li>Led operations at a sort center with capacity for more than 500,000 packages a day.</li>
       <li>Managed and coached teams of 15 to 20.</li>
       <li>Wrote procedures for third-party trailers that cut ad hoc requests by 35%.</li>
@@ -215,7 +298,7 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
   <div class="skills">
     <div><h3>Salesforce</h3><ul><li>Flow</li><li>Apex</li><li>Lightning Web Components</li><li>Visualforce</li><li>Health, Sales, Service and Experience Cloud</li></ul></div>
     <div><h3>Tools</h3><ul><li>Claude Code</li><li>Salesforce CLI and VS Code</li><li>Git and Azure DevOps</li><li>Tableau</li><li>Databricks administration</li></ul></div>
-    <div><h3>Certifications</h3><ul><li>Salesforce Advanced Administrator, 2025</li><li>Salesforce Platform App Builder, 2025</li><li>Salesforce Administrator, 2023</li></ul></div>
+    <div><h3>Certifications</h3><ul><li>Salesforce Advanced Administrator, 2025</li><li>Salesforce Platform App Builder, 2025</li><li>Salesforce Administrator, 2023</li><li>Salesforce AI Associate, since retired by Salesforce</li></ul><p><a href="https://www.salesforce.com/trailblazer/this-is-scott-springer">Check them on my Trailblazer profile</a></p></div>
     <div><h3>Training</h3><ul><li>Cloud Code Academy, Salesforce development with Apex and LWC, 2025</li><li>Talent Stacker, Salesforce administration, 2022 to 2023</li></ul></div>
   </div>
 </div></section>
@@ -223,8 +306,12 @@ footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
 <footer id="contact"><div class="wrap">
   <h2>Get in touch</h2>
   <p style="margin-top:16px">LinkedIn is the best way to reach me. If I'm slow to answer on a weekend, I'm probably fishing. I competed in bass tournaments through high school, with wins at Lake Hartwell and Toledo Bend.</p>
-  <a class="btn" href="https://www.linkedin.com/in/this-is-scott-springer/">Message me on LinkedIn</a>
-  <p style="margin-top:22px"><a href="https://github.com/this-is-scott-springer">See my code on GitHub</a></p>
+  <div class="links">
+    <a class="btn" href="https://www.linkedin.com/in/this-is-scott-springer/">Message me on LinkedIn</a>
+    <a class="btn alt" href="Scott-Springer-Resume.pdf">Download my résumé</a>
+  </div>
+  <p class="more"><a href="https://github.com/this-is-scott-springer">See my code on GitHub</a></p>
+  <p class="more"><a href="https://www.salesforce.com/trailblazer/this-is-scott-springer">See my Trailblazer profile</a></p>
 </div></footer>
 </body>
 </html>
