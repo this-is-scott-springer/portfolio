@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scott Springer portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Scott Springer is a Salesforce administrator who builds with Flow, Apex, Lightning Web Components and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{--ink:#0b2f38;--deep:#0b3a44;--sun:#ffd98f;--coral:#c63f27;--pale:#fff3dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,42px);font-weight:750}
+h3{font-size:clamp(23px,2.6vw,30px);font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+header{background:var(--sun)}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding-block:14px}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.lead{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin-top:14px;max-width:40ch}
+.hero{padding-block:clamp(20px,4vw,48px) 0}
+.scene{display:block;width:100%;height:clamp(300px,44vw,600px);margin-top:-1px}
+.intro{background:var(--deep);color:#fff;padding-block:clamp(36px,5vw,68px)}
+.intro .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 56px}
+.intro .wrap>p{font-size:clamp(20px,2.2vw,25px);line-height:1.4}
+section{padding-block:clamp(48px,7vw,92px)}
+.project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 56px;align-items:start;padding-block:clamp(36px,5vw,64px);border-top:2px solid var(--ink)}
+.project:first-of-type{margin-top:36px}
+.state{font-weight:600;color:var(--coral);margin:8px 0 16px}
+.project dl{margin:0}
+dt{font-weight:700}
+dd{margin:0 0 14px;max-width:56ch}
+.panel{border-radius:14px;padding:clamp(20px,3vw,32px);font-size:16px}
+.panel p:last-child,.panel ol:last-child{margin-bottom:0}
+.agent{background:var(--deep);color:#fff}
+.agent b{display:block;color:var(--sun)}
+.agent div{padding-block:12px;border-top:1px solid #ffffff40}
+.panel blockquote{margin:18px 0 0;padding:16px 18px;background:#ffffff14;border-radius:8px}
+.fit{background:var(--sun)}
+.shop{background:#5b2a6e;color:#fff}
+.panel ol{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.panel li{position:relative;padding:14px 18px;border-radius:10px;background:#fff;color:var(--ink)}
+.panel li+li::before{content:"";position:absolute;left:28px;top:-26px;border:9px solid transparent;border-top:14px solid currentColor}
+.fit li+li::before{border-top-color:var(--coral)}.shop li+li::before{border-top-color:#e9c8f5}
+.panel li b{display:block}
+.cap{font-weight:700;font-size:18px;margin-bottom:18px}
+.work{background:var(--pale)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 56px;padding-block:30px;border-top:2px solid var(--ink)}
+.job:first-of-type{margin-top:36px}
+.job ul{margin:0;padding-left:1.1em}.job li{margin-bottom:.6em}
+.job p{margin:6px 0 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 48px;margin-top:36px}
+.skills ul{margin:8px 0 0;padding:0;list-style:none}.skills li{padding:7px 0;border-top:1px solid #0b2f3833}
+.skills h3{font-size:20px}
+footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px)}
+.btn{display:inline-block;margin-top:14px;padding:14px 24px;border-radius:8px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#fff}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <div class="hero">
+      <h1>Scott Springer</h1>
+      <p class="lead">I'm a Salesforce administrator who builds.</p>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of an angler casting from a bass boat at sunrise, with a bass under the water">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98f"/><stop offset="1" stop-color="#ff9d7a"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8a8f"/><stop offset="1" stop-color="#0b3a44"/></linearGradient>
+<linearGradient id="fish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b4f"/><stop offset="1" stop-color="#cfe0a6"/></linearGradient>
+</defs>
+<rect width="1440" height="430" fill="url(#sky)"/>
+<circle cx="430" cy="372" r="92" fill="#fff3cf"/>
+<path d="M-20 640V372Q-14 349 -1 349T19 372Q27 359 47 359T76 371Q84 342 104 342T132 371Q139 346 155 346T179 364Q188 351 211 351T242 364Q248 341 262 341T281 370Q287 357 302 357T324 369Q335 356 361 356T399 367Q409 352 432 352T465 367Q471 359 485 359T504 370Q515 351 539 351T573 369Q583 350 605 350T637 369Q648 345 674 345T711 370Q721 348 743 348T775 365Q786 354 810 354T846 364Q852 351 867 351T888 366Q894 349 909 349T931 372Q941 343 965 343T999 367Q1011 353 1038 353T1077 366Q1087 347 1109 347T1141 368Q1153 339 1180 339T1218 368Q1228 359 1252 359T1286 366Q1296 338 1319 338T1353 365Q1360 352 1378 352T1402 366Q1408 350 1421 350T1439 371Q1446 359 1460 359T1481 365V640Z" fill="#e08a78"/>
+<path d="M-20 640V398Q-15 371 -4 371T12 393Q21 377 42 377T72 392Q79 350 96 350T120 387Q129 370 150 370T179 393Q185 350 200 350T220 386Q225 374 237 374T253 395Q259 363 271 363T289 390Q295 380 308 380T327 393Q333 361 347 361T368 386Q376 362 394 362T421 390Q429 378 447 378T473 386Q482 350 501 350T530 388Q536 366 551 366T572 397Q579 378 597 378T623 397Q628 374 640 374T658 394Q662 380 673 380T687 396Q692 368 703 368T719 398Q728 359 749 359T779 396Q784 368 797 368T815 393Q820 351 831 351T848 385Q854 363 870 363T892 397Q897 368 908 368T924 395Q932 374 953 374T982 398Q991 362 1013 362T1044 396Q1051 379 1068 379T1092 391Q1101 351 1124 351T1156 389Q1161 367 1174 367T1193 396Q1201 362 1221 362T1249 388Q1255 372 1269 372T1289 387Q1298 351 1320 351T1352 388Q1361 355 1381 355T1410 395Q1417 368 1433 368T1457 398Q1461 370 1471 370T1485 395V640Z" fill="#8d6a72"/>
+<path d="M-20 640V424Q-14 377 -0 377T19 419Q26 376 42 376T65 413Q70 400 80 400T95 421Q99 401 108 401T121 417Q128 381 144 381T166 418Q172 382 185 382T204 423Q210 379 223 379T243 415Q249 392 263 392T283 422Q290 397 304 397T325 414Q332 395 349 395T372 419Q379 385 395 385T418 422Q422 402 430 402T442 413Q448 403 463 403T484 414Q492 387 508 387T532 420Q537 403 549 403T567 424Q574 387 590 387T614 418Q621 394 637 394T659 414Q666 401 681 401T702 421Q707 400 716 400T731 417Q735 394 744 394T758 422Q765 396 781 396T803 419Q809 379 821 379T840 419Q846 392 862 392T885 418Q890 407 902 407T920 419Q923 407 932 407T945 414Q949 392 957 392T970 415Q975 397 988 397T1006 418Q1011 383 1023 383T1041 423Q1046 399 1059 399T1077 421Q1083 391 1097 391T1118 417Q1124 379 1139 379T1159 419Q1165 391 1178 391T1196 418Q1202 393 1216 393T1235 418Q1241 378 1252 378T1269 416Q1276 378 1291 378T1313 421Q1318 378 1331 378T1349 414Q1352 403 1361 403T1373 419Q1376 400 1384 400T1395 423Q1401 383 1415 383T1434 413Q1438 385 1446 385T1458 416Q1462 380 1471 380T1483 412V640Z" fill="#2d5560"/>
+<rect y="428" width="1440" height="212" fill="url(#lake)"/>
+<g fill="#ffd98f" opacity=".75"><rect x="340" y="438" width="170" height="5" rx="2.5"/><rect x="355" y="452" width="130" height="5" rx="2.5"/><rect x="359" y="468" width="150" height="6" rx="3.0"/><rect x="370" y="486" width="96" height="6" rx="3.0"/><rect x="375" y="508" width="112" height="7" rx="3.5"/><rect x="396" y="534" width="60" height="7" rx="3.5"/></g>
+<path d="M0 428H1440V434H0Z" fill="#7cc0b8" opacity=".6"/>
+<g transform="translate(-130 0)">
+<path d="M850 444H1200L1168 470H890Z" fill="#0b3a44" opacity=".45"/>
+<path d="M1184 378q0-10 12-10h16q12 0 12 12v22h-10l-3 44h-14l-2-44h-11Z" fill="#17262c"/>
+<path d="M838 404Q1000 412 1200 398L1188 446H908Q862 438 838 404Z" fill="#103f8a"/>
+<path d="M846 414Q1000 423 1197 410L1194 422Q1010 434 862 425Z" fill="#f2f5f3"/>
+<path d="M908 446H1188L1190 438H890Z" fill="#0a2a5c"/>
+<path d="M1052 404l10-34h40l16 34Z" fill="#17262c"/><path d="M1058 372l-8-18 34 4 6 12Z" fill="#a9d8da"/>
+<path d="M1128 402v-26q0-6 7-6h26q7 0 7 6v24Z" fill="#c9cfcb"/>
+<path d="M918 405l8-48h13l-6 49ZM950 407l-10-50h-12l8 0 2 0 0 0 0 50Z" fill="#26343a"/>
+<path d="M940 407V357h11l5 50Z" fill="#26343a"/>
+<path d="M921 360q-3-38 8-46h16q12 8 10 46Z" fill="#e4573d"/><path d="M944 314h1q12 8 10 46h-9q4-28-2-46Z" fill="#b83e29"/>
+<circle cx="936" cy="299" r="12" fill="#d99b78"/><path d="M924 296q0-13 13-13 12 0 12 13l-24 1-14 1q2-3 13-2Z" fill="#17262c"/>
+<path d="M940 322q-14 20-36 16l1-9q14 2 23-12Z" fill="#e4573d"/><circle cx="903" cy="334" r="5.5" fill="#d99b78"/>
+<path d="M914 340L782 246" stroke="#17262c" stroke-width="3.4" stroke-linecap="round"/><path d="M782 246Q700 300 668 446" fill="none" stroke="#fff6e0" stroke-width="1.6"/>
+<g fill="none" stroke="#bfe6df" stroke-width="2.4"><ellipse cx="668" cy="447" rx="15" ry="4"/><ellipse cx="668" cy="448" rx="36" ry="8" opacity=".6"/></g>
+<path d="M668 450V520" stroke="#fff6e0" stroke-width="1.2" opacity=".6"/><path d="M662 520q6-9 12 0-1 16-6 20-5-4-6-20Z" fill="#e4573d"/>
+<g transform="translate(705 500)"><path d="M0 46Q30 10 96 10L128-6Q150-4 158 12 196 22 222 38L262 12Q254 46 264 82L222 58Q180 86 120 86L96 104 84 84Q28 80 4 58L22 52Z" fill="url(#fish)"/><path d="M30 50Q120 38 226 48" fill="none" stroke="#173f35" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 7" opacity=".75"/><circle cx="42" cy="36" r="6" fill="#fff3cf"/><circle cx="42" cy="36" r="3" fill="#17262c"/><path d="M70 24Q82 48 68 72" fill="none" stroke="#173f35" stroke-width="3" opacity=".6"/></g>
+</g></svg>
+</header>
+<main>
+<div class="intro"><div class="wrap">
+  <p>I take a request from the first conversation to a working solution, using Flow, Apex and Lightning Web Components.</p>
+  <div>
+    <p>For almost four years I've done that on a Health Cloud org at a healthcare company. One result is a staff coverage app used across several hundred locations.</p>
+    <p>I build with AI every day. I design the solution, AI helps write the code, and I review and test it before anyone uses it.</p>
+    <p>Before Salesforce, I managed teams of 15 to 20 at one of Amazon's largest outbound sort centers. It taught me to build for people who are busy.</p>
+  </div>
+</div></div>
+
+<section id="projects"><div class="wrap">
+  <h2>Things I've built</h2>
+
+  <article class="project">
+    <div>
+      <h3>Meeting prep agent</h3>
+      <p class="state">Agentforce prototype, in progress</p>
+      <dl>
+        <dt>The problem</dt><dd>Sales reps walk into meetings without time to read every opportunity, case and call note on the account.</dd>
+        <dt>What I did</dt><dd>I wrote the agent's instructions in a Salesforce trial org. It finds the account, even from a short or misspelled name, then reads the related records and writes a brief of under 150 words.</dd>
+        <dt>How I'm testing it</dt><dd>I planned demo accounts with traps, like an out-of-date next step and a new prospect with almost no history. A good brief should notice both.</dd>
+        <dt>Where AI helped</dt><dd>Claude helped me write the test data plan and the description that tells Agentforce when to use this agent.</dd>
+      </dl>
+    </div>
+    <div class="panel agent">
+      <p class="cap">Every brief has the same four parts</p>
+      <div><b>Pain points</b>Each one names the record it came from.</div>
+      <div><b>What to pitch</b>Each idea is tied to a pain point.</div>
+      <div><b>Risks</b>Competitors, budget, overdue close dates and escalated cases.</div>
+      <div><b>Ask in the meeting</b>Three questions.</div>
+      <blockquote>"If a section has no data, write 'Nothing in Salesforce'. Never invent details."<br>From the agent's instructions</blockquote>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Fitness app</h3>
+      <p class="state">Personal app, in use</p>
+      <dl>
+        <dt>The problem</dt><dd>I wanted a workout log I could change myself, and a way to ask any AI about my training without retyping it.</dd>
+        <dt>What I did</dt><dd>I designed a web app that installs on a phone and logs routines, sets and weight. Export for AI turns that history into a short summary.</dd>
+        <dt>How it's built</dt><dd>React, TypeScript and Vite, hosted on Netlify. Workouts are stored on the phone with IndexedDB, so there's no server and no account.</dd>
+        <dt>Where AI helped</dt><dd>Claude Code wrote the code. I chose the features, approved the plans and use the app myself.</dd>
+      </dl>
+    </div>
+    <div class="panel fit">
+      <p class="cap">How Export for AI works</p>
+      <ol>
+        <li><b>On the phone</b>Workouts are saved in the browser's own database.</li>
+        <li><b>Pick a range</b>The app sums up the program, recent workouts, progress and weekly volume.</li>
+        <li><b>Check it first</b>A preview shows exactly what will be shared.</li>
+        <li><b>Ask any AI</b>Copy or download it as Markdown or JSON.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Handmade by Suki</h3>
+      <p class="state">Live shop</p>
+      <dl>
+        <dt>The problem</dt><dd>Suki crochets and knits, and needed a shop she could run without asking anyone to edit a website.</dd>
+        <dt>What I did</dt><dd>I planned the shop and a private portal where she can add pieces, mark them sold and change the words on the site. Shoppers can filter by type and message her about a piece.</dd>
+        <dt>How it's built</dt><dd>It runs on Cloudflare, with listings in a database. The portal opens only for approved people, who sign in with an emailed code. Each change gets a preview before it goes live.</dd>
+        <dt>Where AI helped</dt><dd>Claude wrote the code. I decided what to build, reviewed each preview and approved every release.</dd>
+      </dl>
+      <p><a href="https://handmadebysuki.com/">Visit handmadebysuki.com</a></p>
+    </div>
+    <div class="panel shop">
+      <p class="cap">How a new piece gets into the shop</p>
+      <ol>
+        <li><b>Sign in</b>A code arrives by email, so there's no password to remember.</li>
+        <li><b>Fill in one form</b>Photos, price, details and how many she has.</li>
+        <li><b>See how it looks</b>She checks the listing before anyone else can.</li>
+        <li><b>Publish</b>It's in the shop right away, with its own item number.</li>
+      </ol>
+    </div>
+  </article>
+</div></section>
+
+<section id="experience" class="work"><div class="wrap">
+  <h2>Experience</h2>
+  <article class="job">
+    <div><h3>SkinCure Oncology</h3><p>Salesforce Administrator II, February 2026 to present</p><p>Salesforce Administrator, February 2023 to January 2026</p></div>
+    <ul>
+      <li>Lead hands-on work on Salesforce automation, with custom Flow, Apex and Visualforce solutions that helped drive 90% platform adoption.</li>
+      <li>Set up the organization's first Git version control, in Azure DevOps, across Salesforce and Databricks.</li>
+      <li>Design and maintain secure integrations using middleware and SFTP.</li>
+      <li>Administer Tableau and Databricks, and build dashboards for senior directors and regional leaders.</li>
+    </ul>
+  </article>
+  <article class="job">
+    <div><h3>Amazon</h3><p>Logistics Outbound Manager, December 2020 to February 2023</p><p>T3 Process Assistant, October 2019 to December 2020</p></div>
+    <ul>
+      <li>Led operations at a sort center with capacity for more than 500,000 packages a day.</li>
+      <li>Managed and coached teams of 15 to 20.</li>
+      <li>Wrote procedures for third-party trailers that cut ad hoc requests by 35%.</li>
+    </ul>
+  </article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills and certifications</h2>
+  <div class="skills">
+    <div><h3>Salesforce</h3><ul><li>Flow</li><li>Apex</li><li>Lightning Web Components</li><li>Visualforce</li><li>Health, Sales, Service and Experience Cloud</li></ul></div>
+    <div><h3>Tools</h3><ul><li>Claude Code</li><li>Salesforce CLI and VS Code</li><li>Git and Azure DevOps</li><li>Tableau</li><li>Databricks administration</li></ul></div>
+    <div><h3>Certifications</h3><ul><li>Salesforce Advanced Administrator, 2025</li><li>Salesforce Platform App Builder, 2025</li><li>Salesforce Administrator, 2023</li></ul></div>
+    <div><h3>Training</h3><ul><li>Cloud Code Academy, Salesforce development with Apex and LWC, 2025</li><li>Talent Stacker, Salesforce administration, 2022 to 2023</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p style="margin-top:16px">LinkedIn is the best way to reach me. If I'm slow to answer on a weekend, I'm probably fishing. I competed in bass tournaments through high school, with wins at Lake Hartwell and Toledo Bend.</p>
+  <a class="btn" href="https://www.linkedin.com/in/this-is-scott-springer/">Message me on LinkedIn</a>
+  <p style="margin-top:22px"><a href="https://github.com/this-is-scott-springer">See my code on GitHub</a></p>
+</div></footer>
+</body>
+</html>
