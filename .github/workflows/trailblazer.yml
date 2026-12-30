@@ -1,0 +1,67 @@
+name: Refresh Trailblazer stats
+
+# Reads the public Trailblazer profile once a day and saves rank, points and
+# badges to trailblazer.json, which the site reads. The site cannot ask
+# Trailhead directly: that service only answers pages on salesforce.com.
+
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trailblazer-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Read rank, points and badges from the public profile
+        env:
+          SLUG: this-is-scott-springer
+        run: |
+          set -euo pipefail
+          jq --null-input --arg slug "$SLUG" '{query: ("query { profile(slug: \"" + $slug + "\") { ... on PublicProfile { trailheadStats { earnedPointsSum earnedBadgesCount completedTrailCount rank { title } nextRank { title requiredPointsSum requiredBadgesCount } } } } }")}' > request.json
+          curl --silent --show-error --fail --retry 3 --retry-delay 15 --max-time 30 \
+            --request POST https://profile.api.trailhead.com/graphql \
+            --header 'Content-Type: application/json' \
+            --data @request.json --output response.json
+          jq --exit-status '.data.profile.trailheadStats | (.earnedPointsSum | type) == "number" and (.rank.title | type) == "string"' response.json > /dev/null
+          jq --arg checked "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '.data.profile.trailheadStats | {
+            rank: .rank.title,
+            points: .earnedPointsSum,
+            badges: .earnedBadgesCount,
+            trails: .completedTrailCount,
+            next: (if .nextRank then {rank: .nextRank.title, points: .nextRank.requiredPointsSum, badges: .nextRank.requiredBadgesCount} else null end),
+            checked: $checked
+          }' response.json > fresh.json
+          rm request.json response.json
+
+      # A weekly save even when nothing changed keeps the repository active,
+      # because GitHub pauses schedules in repositories with no activity for 60 days.
+      - name: Save when the numbers changed or a week has passed
+        run: |
+          set -euo pipefail
+          if [ -f trailblazer.json ]; then
+            same=$(jq --slurp '(.[0] | del(.checked)) == (.[1] | del(.checked))' trailblazer.json fresh.json)
+            last=$(date -u -d "$(jq -r .checked trailblazer.json)" +%s)
+            age=$(( ($(date -u +%s) - last) / 86400 ))
+            if [ "$same" = "true" ] && [ "$age" -lt 7 ]; then
+              rm fresh.json
+              echo "Nothing new. Last saved $age days ago."
+              exit 0
+            fi
+          fi
+          mv fresh.json trailblazer.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trailblazer.json
+          git commit --message "Refresh Trailblazer stats"
+          git push
