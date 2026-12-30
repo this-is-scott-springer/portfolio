@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Training" />
+    <title>Personal Training (demo)</title>
+    <link rel="stylesheet" href="assets/app-ZVHOM3KF.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="robots" content="noindex" />
+    <style>
+      .demo-note { max-width: 560px; margin: 0 auto; padding: 9px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #94a3b8; background: #0b1220; border-bottom: 1px solid #334155; }
+      .demo-note a { color: #38bdf8; font-weight: 600; text-decoration: none; padding: 4px 0; }
+      .demo-note a:hover { text-decoration: underline; }
+      .demo-note span { flex: 1 1 100%; order: 3; }
+      .demo-note button { margin-left: auto; padding: 5px 12px; border: 1px solid #334155; border-radius: 999px; background: #1e293b; color: #f1f5f9; font: inherit; font-weight: 600; }
+      .demo-note a:focus-visible, .demo-note button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+      .embed .demo-note { display: none; }
+    </style>
+    <script>
+      if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed')
+    </script>
+    <script type="module" src="assets/app-FY22TPQK.js"></script>
+  </head>
+  <body>
+    <div class="demo-note" role="note">
+      <a href="../#fitness-app">Back to Scott Springer's portfolio</a>
+      <button type="button" id="demo-reset">Start over</button>
+      <span>A demo with sample workouts. What you log stays in this browser.</span>
+    </div>
+    <script>
+      document.getElementById('demo-reset').addEventListener('click', function () {
+        if (!confirm('Clear everything in this demo and reload the sample workouts?')) return
+        try { localStorage.setItem('pt-demo-reset', '1') } catch (e) {}
+        location.reload()
+      })
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}) })
+      }
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

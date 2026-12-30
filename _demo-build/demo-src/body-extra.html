@@ -1,0 +1,15 @@
+<div class="demo-note" role="note">
+      <a href="../#fitness-app">Back to Scott Springer's portfolio</a>
+      <button type="button" id="demo-reset">Start over</button>
+      <span>A demo with sample workouts. What you log stays in this browser.</span>
+    </div>
+    <script>
+      document.getElementById('demo-reset').addEventListener('click', function () {
+        if (!confirm('Clear everything in this demo and reload the sample workouts?')) return
+        try { localStorage.setItem('pt-demo-reset', '1') } catch (e) {}
+        location.reload()
+      })
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}) })
+      }
+    </script>

@@ -116,6 +116,24 @@ dd{margin:0 0 14px;max-width:56ch}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 22px;margin-top:20px}
 .fine{margin:14px 0 0;font-size:14px;opacity:.9}
 
+.lead-in p{margin:0}
+.lead-in p:first-child{font-size:clamp(18px,1.9vw,20px);line-height:1.45}
+.lead-in .fine{margin-top:12px}
+.btn.try{margin-top:18px;background:var(--ink);color:#fff;transition:background-color .18s,color .18s}
+.fit{background:var(--moss);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{appearance:none;padding:8px 11px;border:0;border-radius:999px;background:#ffffff26;color:#fff;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color .18s,color .18s}
+.tabs [aria-selected="true"]{background:var(--sun);color:var(--ink)}
+.tabs button:focus-visible{outline-color:var(--sun)}
+.shots figure{display:grid;justify-items:center;gap:20px;margin:20px 0 0}
+.shots figure[hidden]{display:none}
+.shots img{display:block;width:min(100%,270px);height:auto;border:6px solid var(--ink);border-radius:30px;background:#0f172a}
+.shots figcaption{justify-self:start;max-width:44ch}
+.js .shots figcaption{min-height:4.8em}
+.shots figcaption b{display:block;margin-bottom:4px;font-size:19px;font-stretch:118%;color:var(--sun)}
+.js .shots figcaption b{display:none}
+:root:not(.js) .tabs{display:none}
+
 .work{background:var(--pale)}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 56px;padding-block:30px;border-top:2px solid var(--ink)}
 .job:first-of-type{margin-top:36px}
@@ -171,16 +189,20 @@ footer a:focus-visible{outline-color:var(--sun)}
 .js .tile.open:hover .plus{border-color:#fff;background:#fff;color:var(--ink)}
 .shut:hover{background:var(--ink);color:#fff}
 .btn:hover{background:#fff}
+.btn.try:hover{background:var(--sun);color:var(--ink)}
+.tabs button:not([aria-selected="true"]):hover{background:#ffffff47}
 .alt:hover{color:var(--ink);box-shadow:none}
 }
-@media(pointer:coarse){.bar a{padding-block:13px}.bar .home{padding-block:3px}.more a,.maps a,.when a,.project p>a{display:inline-block;padding-block:8px}}
+@media(pointer:coarse){.bar a{padding-block:13px}.bar .home{padding-block:3px}.more a,.maps a,.when a,.project p>a{display:inline-block;padding-block:8px}.tabs button{padding-block:12px}}
+@media(min-width:800px){.project.app{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"lead lead" "story panel"}.lead-in{grid-area:lead;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:56px}.lead-in .try{grid-area:1/2/3/3;justify-self:start;margin:0}.lead-in .fine{grid-column:1}.project.app .panel{grid-area:panel}.project.app dl{grid-area:story}}
+@media(min-width:1200px){.js .shots figcaption{min-height:3.2em}}
 @media(max-width:900px){.js .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.job,.kit,.cred{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.js .tiles{grid-template-columns:minmax(0,1fr);gap:14px}.tile{padding:18px 20px 22px}}
 @media(max-width:480px){.bar a{padding:13px 10px;font-size:14px}.bar .home{display:none}.btn{width:100%;text-align:center}}
 @media(max-width:340px){.bar a{padding:13px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{.bar,.plus,.shut{display:none}.js .tiles{display:block}.js .detail{display:block;border:0}.tile{margin-top:24px;break-inside:avoid}}
+@media print{.bar,.plus,.shut,.tabs{display:none}.shots figure[hidden]{display:grid}.js .tiles{display:block}.js .detail{display:block;border:0}.tile{margin-top:24px;break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -399,13 +421,57 @@ footer a:focus-visible{outline-color:var(--sun)}
 
     <div class="tile" id="fitness-app" style="--c:var(--moss)">
       <h3><button class="hit" type="button" aria-controls="fitness-app-more">Fitness app</button></h3>
-      <p class="state">Personal app, in use</p>
+      <p class="state">Personal app, with a live demo</p>
       <p class="sum">A workout log on my phone that can hand my training history to any AI.</p>
       <span class="plus" aria-hidden="true"></span>
     </div>
     <div class="detail" id="fitness-app-more" role="region" aria-label="Fitness app, the full story">
-      <p>A workout log I can change myself. It's a web app that installs on a phone and stores workouts on the device with IndexedDB, so there's no server and no account. Export for AI turns my training history into a short summary I can hand to any AI.</p>
-      <p>Built with React, TypeScript and Vite, hosted on Netlify. Claude Code wrote the code. I chose the features, approved the plans and use the app myself.</p>
+      <div class="project app">
+        <div class="lead-in">
+          <p>I built this to run my own training. The demo is the same code, loaded with sample workouts in place of mine.</p>
+          <a class="btn try" href="fitness-app/">Try the app</a>
+          <p class="fine">It works on a phone or a computer. Anything you log stays in your browser.</p>
+        </div>
+        <div class="panel fit">
+          <p class="cap">Real screens, sample workouts</p>
+          <div class="shots">
+            <div class="tabs">
+              <button type="button" data-shot="shot-today">Today</button>
+              <button type="button" data-shot="shot-session">Session</button>
+              <button type="button" data-shot="shot-plan">Plan</button>
+              <button type="button" data-shot="shot-progress">Progress</button>
+              <button type="button" data-shot="shot-export">Export</button>
+            </div>
+            <figure id="shot-today">
+              <figcaption><b>Today</b>The app knows it's week 8 of 20 and which session is planned. One tap starts it.</figcaption>
+              <img src="img/fitness-today.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Today screen. A banner reads week 8 of 20, block 2. Three counters show 6 workouts this week, a 15-day streak and 42 workouts in total. A card names the session planned for today, with a Start button.">
+            </figure>
+            <figure id="shot-session">
+              <figcaption><b>A session</b>Each exercise shows last time's sets and what to try next. Checking off a set starts the rest timer.</figcaption>
+              <img src="img/fitness-session.webp" width="390" height="844" loading="lazy" decoding="async" alt="A workout in progress. The Pendlay Row card lists last session's sets and suggests trying 135 pounds for 9 reps. Two of the four sets are checked off and a rest timer is counting down.">
+            </figure>
+            <figure id="shot-plan">
+              <figcaption><b>Plan</b>Every session of the program sits on a calendar. Green is done, yellow is coming up and red was missed.</figcaption>
+              <img src="img/fitness-plan.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Plan screen. A month calendar where most days are green for completed, two are red for skipped and the coming days are yellow for planned.">
+            </figure>
+            <figure id="shot-progress">
+              <figcaption><b>Progress</b>Training volume by week, sets per muscle group and an estimated one-rep max for each lift.</figcaption>
+              <img src="img/fitness-progress.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Progress screen. Totals for the last 12 weeks, a bar chart of training volume by week and a ring chart of sets per muscle group.">
+            </figure>
+            <figure id="shot-export">
+              <figcaption><b>Export for AI</b>Export for AI turns recent training into a summary to paste into any AI. Nothing leaves the phone.</figcaption>
+              <img src="img/fitness-export.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Export for AI panel. It has choices for date range and format, and a preview of the summary that starts with the program and the current week.">
+            </figure>
+          </div>
+        </div>
+        <dl>
+          <dt>The problem</dt><dd>I wanted a workout log that follows my own program. I also wanted to hand my training history to an AI without typing it out.</dd>
+          <dt>What I built</dt><dd>A phone app that runs a 20-week program in four blocks and plans every session on a calendar. Before each exercise it shows what I lifted last time and what to try next, rounded to the plates and dumbbells a gym has. Lighter recovery weeks, missed weeks and exercise swaps are built in.</dd>
+          <dt>Export for AI</dt><dd>One tap builds a short summary of recent training: the program, where I am in it, each session and how every lift is trending. I paste it into Claude or ChatGPT and ask for coaching.</dd>
+          <dt>How it's built</dt><dd>React and TypeScript, hosted on Netlify. It installs on a phone's home screen and works offline. Workouts are stored on the device, so there's no server and no account. The rules that suggest weights and build the AI summary are kept apart from the screens, so they can run somewhere else later.</dd>
+          <dt>Where AI helped</dt><dd>Claude Code wrote the code. I chose the features, approved each plan before it was built and use the app for my own training.</dd>
+        </dl>
+      </div>
       <button class="shut" type="button">Close</button>
     </div>
 
@@ -516,6 +582,8 @@ footer a:focus-visible{outline-color:var(--sun)}
     t.classList.toggle('open', on);
     more(t).classList.toggle('open', on);
     t.querySelector('.hit').setAttribute('aria-expanded', on);
+    /* Fetch every picture in an opened tile now, so switching between them is instant. */
+    if (on) [].forEach.call(more(t).querySelectorAll('img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
   }
   function pick(t, on) {
     var y = t.getBoundingClientRect().top;
@@ -546,6 +614,40 @@ footer a:focus-visible{outline-color:var(--sun)}
   }
   fromHash();
   addEventListener('hashchange', fromHash);
+
+  /* Screens of the fitness app: tabs that show one screenshot at a time. Without scripts they all show. */
+  var shots = d.querySelector('.shots');
+  if (shots) {
+    var list = shots.querySelector('.tabs');
+    var tabs = [].slice.call(list.querySelectorAll('button'));
+    var show = function (tab, focus) {
+      tabs.forEach(function (b) {
+        var on = b === tab;
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        d.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'Screens of the app');
+    tabs.forEach(function (b, i) {
+      var fig = d.getElementById(b.getAttribute('data-shot'));
+      b.id = fig.id + '-tab';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', fig.id);
+      fig.setAttribute('role', 'tabpanel');
+      fig.setAttribute('aria-labelledby', b.id);
+      b.addEventListener('click', function () { show(b); });
+      b.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        show(tabs[(to + tabs.length) % tabs.length], true);
+      });
+    });
+    show(tabs[0]);
+  }
 
   /* Section bar: slide the marker to whichever section is on screen. */
   var bar = d.querySelector('.bar');
