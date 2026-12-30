@@ -126,10 +126,11 @@ dd{margin:0 0 14px;max-width:56ch}
 .tabs [aria-selected="true"]{background:var(--sun);color:var(--ink)}
 .tabs button:focus-visible{outline-color:var(--sun)}
 .shots figure{display:grid;justify-items:center;gap:20px;margin:20px 0 0}
-.shots figure[hidden]{display:none}
+.js .shots{display:grid}
+.js .shots figure{grid-area:2/1}
+.js .shots figure[hidden]{visibility:hidden}
 .shots img{display:block;width:min(100%,270px);height:auto;border:6px solid var(--ink);border-radius:30px;background:#0f172a}
 .shots figcaption{justify-self:start;max-width:44ch}
-.js .shots figcaption{min-height:4.8em}
 .shots figcaption b{display:block;margin-bottom:4px;font-size:19px;font-stretch:118%;color:var(--sun)}
 .js .shots figcaption b{display:none}
 :root:not(.js) .tabs{display:none}
@@ -195,14 +196,13 @@ footer a:focus-visible{outline-color:var(--sun)}
 }
 @media(pointer:coarse){.bar a{padding-block:13px}.bar .home{padding-block:3px}.more a,.maps a,.when a,.project p>a{display:inline-block;padding-block:8px}.tabs button{padding-block:12px}}
 @media(min-width:800px){.project.app{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"lead lead" "story panel"}.lead-in{grid-area:lead;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:56px}.lead-in .try{grid-area:1/2/3/3;justify-self:start;margin:0}.lead-in .fine{grid-column:1}.project.app .panel{grid-area:panel}.project.app dl{grid-area:story}}
-@media(min-width:1200px){.js .shots figcaption{min-height:3.2em}}
 @media(max-width:900px){.js .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.job,.kit,.cred{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.js .tiles{grid-template-columns:minmax(0,1fr);gap:14px}.tile{padding:18px 20px 22px}}
 @media(max-width:480px){.bar a{padding:13px 10px;font-size:14px}.bar .home{display:none}.btn{width:100%;text-align:center}}
 @media(max-width:340px){.bar a{padding:13px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media print{.bar,.plus,.shut,.tabs{display:none}.shots figure[hidden]{display:grid}.js .tiles{display:block}.js .detail{display:block;border:0}.tile{margin-top:24px;break-inside:avoid}}
+@media print{.bar,.plus,.shut,.tabs{display:none}.js .shots{display:block}.js .shots figure[hidden]{visibility:visible}.js .shots figcaption b{display:block}.js .tiles{display:block}.js .detail{display:block;border:0}.tile{margin-top:24px;break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -459,7 +459,7 @@ footer a:focus-visible{outline-color:var(--sun)}
               <img src="img/fitness-progress.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Progress screen. Totals for the last 12 weeks, a bar chart of training volume by week and a ring chart of sets per muscle group.">
             </figure>
             <figure id="shot-export">
-              <figcaption><b>Export for AI</b>Export for AI turns recent training into a summary to paste into any AI. Nothing leaves the phone.</figcaption>
+              <figcaption><b>Export for AI</b>Export for AI turns recent training into a summary to paste into any AI. Nothing leaves the phone until I copy it.</figcaption>
               <img src="img/fitness-export.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Export for AI panel. It has choices for date range and format, and a preview of the summary that starts with the program and the current week.">
             </figure>
           </div>
